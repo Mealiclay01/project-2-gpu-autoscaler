@@ -1,0 +1,16 @@
+{
+  "title": "vLLM GPU Autoscaler",
+  "schemaVersion": 39,
+  "tags": ["vllm", "keda", "gpu"],
+  "refresh": "5s",
+  "time": {"from": "now-15m", "to": "now"},
+  "panels": [
+    {"id": 1, "type": "timeseries", "title": "KV cache pressure", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}, "targets": [{"expr": "llm_kv_cache_pressure_index", "legendFormat": "pressure"}]},
+    {"id": 2, "type": "timeseries", "title": "Waiting requests", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}, "targets": [{"expr": "llm_vllm_requests_waiting", "legendFormat": "{{pod}}"}]},
+    {"id": 3, "type": "timeseries", "title": "TTFT EMA", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}, "targets": [{"expr": "llm_ttft_p95_ema_seconds * 1000", "legendFormat": "milliseconds"}]},
+    {"id": 4, "type": "timeseries", "title": "Exporter scrape health", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}, "targets": [{"expr": "llm_exporter_scrape_success", "legendFormat": "{{pod}}"}]},
+    {"id": 5, "type": "stat", "title": "Active vLLM replicas", "gridPos": {"h": 5, "w": 8, "x": 0, "y": 16}, "targets": [{"expr": "count(kube_pod_labels{label_app_kubernetes_io_name=\"vllm-engine\", namespace=\"ai-inference\"})"}]},
+    {"id": 6, "type": "stat", "title": "Queue pressure ratio", "gridPos": {"h": 5, "w": 8, "x": 8, "y": 16}, "targets": [{"expr": "max(llm_queue_pressure_ratio)"}]},
+    {"id": 7, "type": "stat", "title": "Scale target", "gridPos": {"h": 5, "w": 8, "x": 16, "y": 16}, "targets": [{"expr": "kube_deployment_status_replicas{deployment=\"vllm-engine\", namespace=\"ai-inference\"}"}]}
+  ]
+}

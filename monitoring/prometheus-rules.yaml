@@ -1,0 +1,30 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: vllm-autoscaler-rules
+  namespace: ai-inference
+  labels:
+    release: prometheus-server
+spec:
+  groups:
+    - name: vllm-autoscaler
+      interval: 5s
+      rules:
+        - record: namespace:llm_kv_cache_pressure_index:max
+          expr: max by (namespace) (llm_kv_cache_pressure_index)
+        - record: namespace:llm_requests_waiting:sum
+          expr: sum by (namespace) (llm_vllm_requests_waiting)
+        - alert: VLLMCachePressureHigh
+          expr: namespace:llm_kv_cache_pressure_index:max{namespace="ai-inference"} > 0.8
+          for: 30s
+          labels:
+            severity: warning
+          annotations:
+            summary: vLLM KV cache pressure is high
+        - alert: VLLMQueueGrowing
+          expr: namespace:llm_requests_waiting:sum{namespace="ai-inference"} > 4
+          for: 30s
+          labels:
+            severity: warning
+          annotations:
+            summary: vLLM request queue is growing

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vllm-grafana-dashboard
+  namespace: monitoring
+data:
+  vllm-gpu-autoscaler.json: |
+    {
+      "title": "vLLM GPU Autoscaler",
+      "schemaVersion": 39,
+      "tags": ["vllm", "keda", "gpu"],
+      "refresh": "5s",
+      "panels": []
+    }

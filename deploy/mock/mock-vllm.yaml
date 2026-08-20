@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-engine
+  namespace: ai-inference
+  namespace: ai-inference
+spec:
+  template:
+    spec:
+      containers:
+        - name: vllm
+          image: project-2-gpu-autoscaler/mock-vllm:dev
+          args: []
+          env:
+            - name: MOCK_CACHE
+              value: "0.25"
+            - name: MOCK_WAITING
+              value: "0"
+            - name: MOCK_TTFT
+              value: "0.2"
+          resources:
+            $patch: replace
+        - name: metrics-exporter
+          env:
+            - name: VLLM_METRICS_URL
+              value: http://127.0.0.1:8000/metrics

@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-engine
+  namespace: ai-inference
+spec:
+  template:
+    spec:
+      containers:
+        - name: metrics-exporter
+          image: project-2-gpu-autoscaler/exporter:dev
+          imagePullPolicy: IfNotPresent

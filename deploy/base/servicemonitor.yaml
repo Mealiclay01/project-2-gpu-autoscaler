@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: vllm-engine
+  namespace: ai-inference
+  labels:
+    release: prometheus-server
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vllm-engine
+  namespaceSelector:
+    matchNames: [ai-inference]
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 5s

@@ -1,0 +1,40 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: vllm-gpu-autoscaler
+  namespace: ai-inference
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: vllm-engine
+  minReplicaCount: 1
+  maxReplicaCount: 8
+  cooldownPeriod: 300
+  pollingInterval: 5
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 0
+          policies:
+            - type: Percent
+              value: 100
+              periodSeconds: 15
+        scaleDown:
+          stabilizationWindowSeconds: 300
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-server-kube-pro-prometheus.monitoring.svc.cluster.local:9090
+        metricName: llm_kv_cache_pressure_index
+        query: max(llm_kv_cache_pressure_index{namespace="ai-inference"})
+        threshold: "0.80"
+        activationThreshold: "0.60"
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-server-kube-pro-prometheus.monitoring.svc.cluster.local:9090
+        metricName: llm_vllm_requests_waiting
+        query: sum(llm_vllm_requests_waiting{namespace="ai-inference"})
+        threshold: "4"
+        activationThreshold: "1"

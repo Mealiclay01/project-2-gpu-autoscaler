@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vllm-config
+  namespace: ai-inference
+data:
+  MODEL_NAME: meta-llama/Meta-Llama-3-8B-Instruct
+  GPU_MEMORY_UTILIZATION: "0.90"
+  MAX_MODEL_LEN: "4096"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: exporter-config
+  namespace: ai-inference
+data:
+  CACHE_METRIC: vllm:gpu_cache_usage_perc
+  QUEUE_METRIC: vllm:num_requests_waiting
+  TTFT_METRIC: vllm:time_to_first_token_seconds
+  QUEUE_CAPACITY: "10"
+  EMA_ALPHA: "0.3"
+  SCRAPE_INTERVAL_SECONDS: "5"
