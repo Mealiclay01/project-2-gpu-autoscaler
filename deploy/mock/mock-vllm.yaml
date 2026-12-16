@@ -3,7 +3,6 @@ kind: Deployment
 metadata:
   name: vllm-engine
   namespace: ai-inference
-  namespace: ai-inference
 spec:
   template:
     spec:

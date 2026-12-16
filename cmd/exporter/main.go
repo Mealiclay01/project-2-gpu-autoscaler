@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/example/project-2-gpu-autoscaler/internal/metrics"
+	"github.com/Mealiclay01/project-2-gpu-autoscaler/internal/metrics"
 )
 
 type config struct {
