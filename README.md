@@ -2,12 +2,12 @@
 
 Scale vLLM inference pods on Kubernetes from the signals that actually saturate an LLM server: KV-cache usage and request queue depth.
 
-[![CI](https://github.com/Mealiclay01/project-2-gpu-autoscaler/actions/workflows/ci.yml/badge.svg)](https://github.com/Mealiclay01/project-2-gpu-autoscaler/actions/workflows/ci.yml)
+[![CI](https://github.com/Mealiclay01/vllm-gpu-autoscaler/actions/workflows/ci.yml/badge.svg)](https://github.com/Mealiclay01/vllm-gpu-autoscaler/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Go](https://img.shields.io/badge/Go-1.22-00ADD8?logo=go&logoColor=white)](go.mod)
 [![KEDA](https://img.shields.io/badge/KEDA-ScaledObject-326CE5?logo=kubernetes&logoColor=white)](deploy/keda/scaledobject.yaml)
 [![vLLM](https://img.shields.io/badge/vLLM-OpenAI%20server-black)](deploy/base/vllm.yaml)
-[![Stars](https://img.shields.io/github/stars/Mealiclay01/project-2-gpu-autoscaler?style=social)](https://github.com/Mealiclay01/project-2-gpu-autoscaler/stargazers)
+[![Stars](https://img.shields.io/github/stars/Mealiclay01/vllm-gpu-autoscaler?style=social)](https://github.com/Mealiclay01/vllm-gpu-autoscaler/stargazers)
 
 ![Grafana dashboard from a mock-mode run: pressure index rises from 0.15 to 0.71 and KEDA scales vLLM from 1 to 2 replicas](grafana_screenshot.png)
 
@@ -68,8 +68,8 @@ Exported metrics:
 Run the exporter against the bundled mock vLLM server on your laptop:
 
 ```sh
-git clone https://github.com/Mealiclay01/project-2-gpu-autoscaler.git
-cd project-2-gpu-autoscaler
+git clone https://github.com/Mealiclay01/vllm-gpu-autoscaler.git
+cd vllm-gpu-autoscaler
 
 python3 deploy/mock/mock_server.py &                         # fake vLLM on :8000
 VLLM_METRICS_URL=http://127.0.0.1:8000/metrics go run ./cmd/exporter &   # exporter on :8080
@@ -97,9 +97,9 @@ helm repo add kedacore https://kedacore.github.io/charts
 helm install prometheus-server prometheus-community/kube-prometheus-stack -n monitoring --create-namespace
 helm install keda kedacore/keda -n keda --create-namespace
 
-docker build -t project-2-gpu-autoscaler/exporter:dev .
-docker build -t project-2-gpu-autoscaler/mock-vllm:dev deploy/mock
-# on kind: kind load docker-image project-2-gpu-autoscaler/exporter:dev project-2-gpu-autoscaler/mock-vllm:dev
+docker build -t vllm-gpu-autoscaler/exporter:dev .
+docker build -t vllm-gpu-autoscaler/mock-vllm:dev deploy/mock
+# on kind: kind load docker-image vllm-gpu-autoscaler/exporter:dev vllm-gpu-autoscaler/mock-vllm:dev
 
 kubectl apply -k deploy/mock
 kubectl apply -f monitoring/prometheus-rules.yaml

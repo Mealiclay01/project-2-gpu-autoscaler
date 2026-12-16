@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [main, master]
   pull_request:
 
 permissions:
@@ -30,9 +30,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: build exporter image
-        run: docker build -t project-2-gpu-autoscaler/exporter:ci .
+        run: docker build -t vllm-gpu-autoscaler/exporter:ci .
       - name: build mock vLLM image
-        run: docker build -t project-2-gpu-autoscaler/mock-vllm:ci deploy/mock
+        run: docker build -t vllm-gpu-autoscaler/mock-vllm:ci deploy/mock
 
   manifests:
     runs-on: ubuntu-latest

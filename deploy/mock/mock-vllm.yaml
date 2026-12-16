@@ -8,7 +8,7 @@ spec:
     spec:
       containers:
         - name: vllm
-          image: project-2-gpu-autoscaler/mock-vllm:dev
+          image: vllm-gpu-autoscaler/mock-vllm:dev
           args: []
           env:
             - name: MOCK_CACHE

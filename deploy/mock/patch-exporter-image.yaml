@@ -8,5 +8,5 @@ spec:
     spec:
       containers:
         - name: metrics-exporter
-          image: project-2-gpu-autoscaler/exporter:dev
+          image: vllm-gpu-autoscaler/exporter:dev
           imagePullPolicy: IfNotPresent
